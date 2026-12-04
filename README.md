@@ -1,0 +1,40 @@
+# Earnings Call Sentiment Analysis
+
+This project compares finance-specific dictionary sentiment with FinBERT on earnings-call transcripts and studies how transcript tone relates to post-call abnormal returns.
+
+## Canonical workflow
+
+Run [`earnings_call_sentiment_analysis.ipynb`](earnings_call_sentiment_analysis.ipynb) from top to bottom. It contains the full workflow: input loading, transcript construction, dictionary scoring, FinBERT scoring, and regression analysis. This is the repository's single canonical notebook.
+
+Install the listed packages from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Then open the notebook in Jupyter. FinBERT downloads its model from Hugging Face when the notebook reaches that section; inference can take time on a CPU.
+
+## Data sources
+
+The transcript and event data are course-provided inputs. The notebook's **Load the data** cell contains the current Dropbox download URLs; dictionary URLs are in the **Load Harvard and LM dictionaries** section. Keeping the active URLs in those cells avoids having separate copies drift from the code that uses them.
+
+| Input | Purpose | Source |
+|---|---|---|
+| `Sample_Calls.csv` | Call-level event data, return outcomes, and controls | Course-provided file hosted on Dropbox; URL in the notebook |
+| `Sample_Calls_Presentations.feather` | Presentation transcript for each call | Course-provided file hosted on Dropbox; URL in the notebook |
+| `Sample_Calls_QA.feather` | Segmented management Q&A transcripts | Course-provided file hosted on Dropbox; URL in the notebook |
+| `HarvardGI4.txt` | Harvard General Inquirer sentiment dictionary | Dictionary file hosted on Dropbox; URL in the notebook |
+| Loughran–McDonald master dictionary | Finance-specific sentiment terms | Dictionary file hosted on Google Drive; URL in the notebook |
+| `ProsusAI/finbert` | Finance-domain transformer checkpoint | [Hugging Face model page](https://huggingface.co/ProsusAI/finbert) |
+
+The course-file links may require the original share permissions. If a link is unavailable, obtain the corresponding course-provided file and update that input's loading cell. The project does not include the transcript datasets in the repository.
+
+## Analysis
+
+The notebook joins the event, presentation, and Q&A data on `file_name`, then creates presentation-only, Q&A, and full-call text. It compares Harvard General Inquirer, Loughran–McDonald, negation-adjusted and custom dictionary scores with FinBERT. OLS models with HC3 robust standard errors evaluate the relationship between sentiment and several abnormal-return measures.
+
+## Repository files
+
+- `earnings_call_sentiment_analysis.ipynb` — canonical end-to-end analysis
+- `requirements.txt` — Python package requirements
+- `description.pdf` — project description/report
