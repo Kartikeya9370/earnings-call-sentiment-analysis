@@ -95,7 +95,7 @@ def build_master_dataset(
         master_df["presentation_text"].str.strip() + " " + master_df["qa_text_all"].str.strip()
     )
     master_df["full_call_text"] = (
-        master_df["full_call_text"].str.replace(r"\\s+", " ", regex=True).str.strip()
+        master_df["full_call_text"].str.replace(r"\s+", " ", regex=True).str.strip()
     )
     return master_df
 
@@ -119,7 +119,7 @@ def load_sentiment_dictionaries(
     lm_source: DataSource,
 ) -> SentimentDictionaries:
     """Load Harvard GI and Loughran–McDonald word lists from local paths or URLs."""
-    harvard_df = pd.read_csv(harvard_source, delimiter="\\t", low_memory=False)
+    harvard_df = pd.read_csv(harvard_source, delimiter="\t", low_memory=False)
     _require_columns(harvard_df, ("Entry", "Positiv", "Negativ"), "Harvard dictionary")
     harvard_df["word_norm"] = harvard_df["Entry"].apply(_normalize_harvard_word)
 
