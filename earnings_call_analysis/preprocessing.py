@@ -17,9 +17,9 @@ DEFAULT_TEXT_COLUMNS = (
 def clean_text(text: object) -> str:
     """Lowercase text, remove punctuation, and collapse whitespace for dictionary matching."""
     text = str(text).lower()
-    text = re.sub(r"[\\r\\n]+", " ", text)
-    text = re.sub(r"[^a-z0-9'\\s]", " ", text)
-    text = re.sub(r"\\s+", " ", text)
+    text = re.sub(r"[\r\n]+", " ", text)
+    text = re.sub(r"[^a-z0-9'\s]", " ", text)
+    text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 
@@ -49,8 +49,8 @@ def add_clean_text_columns(
 def light_clean_text(text: object) -> str:
     """Preserve punctuation for FinBERT while removing line breaks and excess whitespace."""
     text = str(text)
-    text = re.sub(r"[\\r\\n]+", " ", text)
-    text = re.sub(r"\\s+", " ", text)
+    text = re.sub(r"[\r\n]+", " ", text)
+    text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 
