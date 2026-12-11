@@ -6,13 +6,16 @@ This project compares finance-specific dictionary sentiment with FinBERT on earn
 
 Run [`earnings_call_sentiment_analysis.ipynb`](earnings_call_sentiment_analysis.ipynb) from top to bottom. It contains the full workflow: transcript construction, dictionary scoring, FinBERT scoring, and regression analysis. Data loading and text preprocessing live in the reusable `earnings_call_analysis/` package. Open the notebook with the repository root as the working directory so those imports resolve. This is the repository's single canonical notebook.
 
-Install the listed packages from the repository root:
+Install the listed packages from the repository root and execute the notebook to regenerate the reports:
 
 ```bash
 python -m pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute earnings_call_sentiment_analysis.ipynb \
+  --output /tmp/earnings_call_sentiment_analysis.executed.ipynb \
+  --ExecutePreprocessor.timeout=-1
 ```
 
-Then open the notebook in Jupyter. FinBERT downloads its model from Hugging Face when the notebook reaches that section; inference can take time on a CPU.
+The notebook writes `outputs/regression_results.csv` and one coefficient plot per abnormal-return outcome to `outputs/`. FinBERT downloads its model from Hugging Face when the notebook reaches that section; inference can take time on a CPU. The course-provided transcript files must be accessible at the URLs in the notebook.
 
 ## Data sources
 
@@ -31,7 +34,7 @@ The course-file links may require the original share permissions. If a link is u
 
 ## Analysis
 
-The notebook joins the event, presentation, and Q&A data on `file_name`, then creates presentation-only, Q&A, and full-call text. It compares Harvard General Inquirer, Loughran–McDonald, negation-adjusted and custom dictionary scores with FinBERT. OLS models with HC3 robust standard errors evaluate the relationship between sentiment and several abnormal-return measures.
+The notebook joins the event, presentation, and Q&A data on `file_name`, then creates presentation-only, Q&A, and full-call text. It compares Harvard General Inquirer, Loughran–McDonald, negation-adjusted and custom dictionary scores with FinBERT. OLS models with HC3 robust standard errors evaluate the relationship between sentiment and several abnormal-return measures. The exported CSV records each estimate, robust standard error, 95% confidence interval, t-statistic, p-value, adjusted R², and sample size. Coefficient plots use the same notebook-generated estimates; they do not contain hand-entered results.
 
 ## Repository files
 
