@@ -4,7 +4,7 @@ This project compares finance-specific dictionary sentiment with FinBERT on earn
 
 ## Canonical workflow
 
-Run [`earnings_call_sentiment_analysis.ipynb`](earnings_call_sentiment_analysis.ipynb) from top to bottom. It contains the full workflow: input loading, transcript construction, dictionary scoring, FinBERT scoring, and regression analysis. This is the repository's single canonical notebook.
+Run [`earnings_call_sentiment_analysis.ipynb`](earnings_call_sentiment_analysis.ipynb) from top to bottom. It contains the full workflow: transcript construction, dictionary scoring, FinBERT scoring, and regression analysis. Data loading and text preprocessing live in the reusable `earnings_call_analysis/` package. Open the notebook with the repository root as the working directory so those imports resolve. This is the repository's single canonical notebook.
 
 Install the listed packages from the repository root:
 
