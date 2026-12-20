@@ -82,7 +82,7 @@ def build_regression_frame(
 ) -> pd.DataFrame:
     """Copy the analysis frame, derive log assets, and standardize sentiment columns."""
     result = frame.copy()
-    result["log_atq"] = np.where(result["atq"] > 0, np.log(result["atq"]), np.nan)
+    result["log_atq"] = np.log(result["atq"].where(result["atq"] > 0))
 
     for column in sentiment_vars:
         mean_value = result[column].mean()
