@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -64,7 +64,8 @@ def _combined_results(
 ) -> pd.DataFrame:
     frames = []
     for source, frame in result_sets.items():
-        missing = [column for column in ("outcome", "x", "coef", "ci_low", "ci_high") if column not in frame]
+        required = ("outcome", "x", "coef", "ci_low", "ci_high")
+        missing = [column for column in required if column not in frame]
         if missing:
             raise ValueError(f"{source} results are missing columns: {', '.join(missing)}")
 

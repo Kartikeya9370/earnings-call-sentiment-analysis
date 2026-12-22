@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Course-provided transcript data is not redistributed with the repository
+data/
+*.feather
+Sample_Calls*.csv

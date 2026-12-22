@@ -42,7 +42,7 @@ def add_dictionary_scores(
     uncertainty_counts: list[int] = []
     tones: list[float] = []
 
-    for text, word_count in zip(frame[text_col], frame[word_count_col]):
+    for text, word_count in zip(frame[text_col], frame[word_count_col], strict=True):
         positive, negative, uncertainty = score_text_basic(
             text, pos_words, neg_words, unc_words
         )
