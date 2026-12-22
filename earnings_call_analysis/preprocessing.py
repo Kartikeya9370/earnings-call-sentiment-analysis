@@ -32,16 +32,22 @@ def add_clean_text_columns(
     frame: pd.DataFrame,
     text_columns: Sequence[str] = DEFAULT_TEXT_COLUMNS,
 ) -> pd.DataFrame:
-    """Return a copy with normalized text and corresponding word-count columns."""
+    """Return a copy with normalized text and corresponding word-count columns.
+
+    ``presentation_text`` produces ``presentation_clean`` and ``presentation_n_words``.
+    Columns without a ``_text`` suffix keep their full name as the prefix, so the
+    source column is never overwritten. Missing text is treated as empty.
+    """
     result = frame.copy()
     missing = [column for column in text_columns if column not in result.columns]
     if missing:
         raise ValueError(f"Missing text columns: {', '.join(missing)}")
 
     for column in text_columns:
-        cleaned_column = column.replace("_text", "_clean")
-        count_column = column.replace("_text", "_n_words")
-        result[cleaned_column] = result[column].apply(clean_text)
+        base = column.removesuffix("_text")
+        cleaned_column = f"{base}_clean"
+        count_column = f"{base}_n_words"
+        result[cleaned_column] = result[column].fillna("").apply(clean_text)
         result[count_column] = result[cleaned_column].apply(count_words)
     return result
 

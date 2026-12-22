@@ -27,6 +27,15 @@ def test_preprocessing_reports_missing_columns():
         add_clean_text_columns(pd.DataFrame({"present": []}), ["missing"])
 
 
+def test_preprocessing_keeps_columns_without_text_suffix_and_treats_missing_as_empty():
+    source = pd.DataFrame({"transcript": ["Sales grew.", None]})
+    cleaned = add_clean_text_columns(source, ["transcript"])
+
+    assert cleaned.loc[0, "transcript"] == "Sales grew."
+    assert cleaned["transcript_clean"].tolist() == ["sales grew", ""]
+    assert cleaned["transcript_n_words"].tolist() == [2, 0]
+
+
 def test_sentiment_counts_overlap_and_zero_denominator_is_nan():
     assert score_text_basic("gain uncertain loss", {"gain"}, {"loss"}, {"uncertain"}) == (1, 1, 1)
     assert tone_score(2, 1, 4) == pytest.approx(0.25)
