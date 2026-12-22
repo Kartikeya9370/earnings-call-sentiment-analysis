@@ -50,7 +50,8 @@ def build_master_dataset(
     presentation_df: pd.DataFrame,
     qa_df: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Join transcripts by call and assemble presentation, Q&A, question, answer, and full-call text."""
+    """Join transcripts by call and assemble presentation, Q&A, question, answer,
+    and full-call text."""
     _require_columns(calls_df, ("file_name",), "calls data")
     _require_columns(presentation_df, ("file_name", "presentation"), "presentation data")
     _require_columns(qa_df, ("file_name", "QA_number", "QA", "QA_text"), "Q&A data")

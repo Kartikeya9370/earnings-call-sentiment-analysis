@@ -1,8 +1,8 @@
 """Tests for persisted regression tables and coefficient plots."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
@@ -68,7 +68,7 @@ class RegressionReportingTests(unittest.TestCase):
             saved = pd.read_csv(outputs["table"], encoding="utf-8")
 
         self.assertEqual(
-            dict(zip(saved["x"], saved["predictor"])),
+            dict(zip(saved["x"], saved["predictor"], strict=True)),
             {
                 "harvard_full_call_tone_z": "Harvard · full call",
                 "lm_negation_presentation_tone_z": "LM + negation · presentation",
