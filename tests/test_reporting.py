@@ -47,6 +47,64 @@ class RegressionReportingTests(unittest.TestCase):
             self.assertEqual(len(plot_paths), 2)
             self.assertTrue(all(path.is_file() for path in plot_paths))
 
+    def test_labels_predictors_by_family_and_section(self) -> None:
+        estimates = pd.DataFrame(
+            {
+                "outcome": "CAR01-ff3",
+                "x": [
+                    "harvard_full_call_tone_z",
+                    "lm_negation_presentation_tone_z",
+                    "custom_qa_answers_tone_z",
+                    "full_call_finbert_tone_z",
+                ],
+                "coef": [0.1, 0.2, 0.3, 0.4],
+                "ci_low": [0.0, 0.1, 0.2, 0.3],
+                "ci_high": [0.2, 0.3, 0.4, 0.5],
+            }
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            outputs = save_regression_reports({"Dictionary": estimates}, temp_dir)
+            saved = pd.read_csv(outputs["table"], encoding="utf-8")
+
+        self.assertEqual(
+            dict(zip(saved["x"], saved["predictor"])),
+            {
+                "harvard_full_call_tone_z": "Harvard · full call",
+                "lm_negation_presentation_tone_z": "LM + negation · presentation",
+                "custom_qa_answers_tone_z": "Custom · Q&A answers",
+                "full_call_finbert_tone_z": "FinBERT · full call",
+            },
+        )
+        self.assertTrue(saved["p"].isna().all())
+
+    def test_writes_placeholder_plot_when_no_model_is_estimable(self) -> None:
+        estimates = pd.DataFrame(
+            [
+                {
+                    "outcome": "CAR01-ff3",
+                    "x": "lm_full_call_tone_z",
+                    "coef": float("nan"),
+                    "ci_low": float("nan"),
+                    "ci_high": float("nan"),
+                }
+            ]
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            outputs = save_regression_reports({"FinBERT": estimates}, temp_dir)
+            self.assertEqual(len(outputs["plots"]), 1)
+            self.assertTrue(Path(outputs["plots"][0]).is_file())
+
+    def test_rejects_empty_or_incomplete_result_sets(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaisesRegex(ValueError, "At least one regression result set"):
+                save_regression_reports({}, temp_dir)
+            with self.assertRaisesRegex(ValueError, "Dictionary results are missing columns"):
+                save_regression_reports(
+                    {"Dictionary": pd.DataFrame({"outcome": ["CAR01-ff3"]})}, temp_dir
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
